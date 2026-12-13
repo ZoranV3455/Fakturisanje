@@ -3,3 +3,4 @@
 GET {{WebApi_HostAddress}}/api/sifarnici/valute
 
 ###
+GET {{WebApi_HostAddress}}/api/sifarnici

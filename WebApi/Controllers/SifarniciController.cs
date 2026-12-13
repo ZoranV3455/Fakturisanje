@@ -19,5 +19,11 @@ namespace WebApi.Controllers
             var valute = await sender.Send(new GetValuteQuery());
             return Ok(valute);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetSvi()
+        {
+            return Ok(await sender.Send(new GetSifarniciQuery()));
+        }
     }
 }
