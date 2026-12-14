@@ -1,12 +1,14 @@
-﻿using System;
+﻿using Domain;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using Microsoft.EntityFrameworkCore;
-using Domain;
 
 namespace Infrastructure
 {
-    public class FakturisanjeContext : DbContext
+    public class FakturisanjeContext : IdentityDbContext<Korisnik>
     {
         public DbSet<Faktura> Fakture { get; set; }
         public DbSet<StavkaFakture> StavkeFakture { get; set; }
@@ -28,6 +30,7 @@ namespace Infrastructure
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Faktura>()
                 .HasMany(f => f.Artikli)
                 .WithMany()
