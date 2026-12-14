@@ -6,3 +6,5 @@ GET {{WebApi_HostAddress}}/api/sifarnici/valute
 GET {{WebApi_HostAddress}}/api/sifarnici
 ###
 GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
+###
+GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
