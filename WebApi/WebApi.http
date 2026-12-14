@@ -8,3 +8,57 @@ GET {{WebApi_HostAddress}}/api/sifarnici
 GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
 ###
 GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
+###
+# Ispravna faktura sa dve stavke 201 created
+POST {{WebApi_HostAddress}}/api/fakture
+Content-Type: application/json
+
+{
+  "brojFakture": "TEST-1",
+  "datum": "2025-12-10",
+  "kupacId": 1,
+  "valutaId": 1,
+  "nacinPlacanjaId": 1,
+  "vrstaDokumentaId": 1,
+  "magacinId": 1,
+  "stavke": [
+    { "artikalId": 1, "kolicina": 2, "cenaPoJedinici": 1500, "poreskaStopaId": 1 },
+    { "artikalId": 2, "kolicina": 1, "cenaPoJedinici": 80000, "poreskaStopaId": 1 }
+  ]
+}
+
+###
+# Kolicina 0, validacija treba da vrati 400 Bad Request poslati neispravni podaci
+POST {{WebApi_HostAddress}}/api/fakture
+Content-Type: application/json
+
+{
+  "brojFakture": "TEST-2",
+  "datum": "2025-12-10",
+  "kupacId": 1,
+  "valutaId": 1,
+  "nacinPlacanjaId": 1,
+  "vrstaDokumentaId": 1,
+  "magacinId": 1,
+  "stavke": [
+    { "artikalId": 1, "kolicina": 0, "cenaPoJedinici": 1500, "poreskaStopaId": 1 }
+  ]
+}
+
+###
+# Kupac 999 ne postoji, ocekujem 400 iz NotFoundException
+POST {{WebApi_HostAddress}}/api/fakture
+Content-Type: application/json
+
+{
+  "brojFakture": "TEST-3",
+  "datum": "2025-12-10",
+  "kupacId": 999,
+  "valutaId": 1,
+  "nacinPlacanjaId": 1,
+  "vrstaDokumentaId": 1,
+  "magacinId": 1,
+  "stavke": [
+    { "artikalId": 1, "kolicina": 2, "cenaPoJedinici": 1500, "poreskaStopaId": 1 }
+  ]
+}
