@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Benchmarks.SifarniciBenchmark-20261214-170110</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
+AMD Ryzen 5 7530U with Radeon Graphics 2.00GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>EfInclude</td><td>2.371 ms</td><td>0.0474 ms</td><td>0.1171 ms</td><td>1.00</td><td>0.07</td><td>15.6250</td><td>168.44 KB</td><td>1.00</td>
+</tr><tr><td>EfSelect</td><td>2.204 ms</td><td>0.0440 ms</td><td>0.0909 ms</td><td>0.93</td><td>0.06</td><td>15.6250</td><td>181.09 KB</td><td>1.08</td>
+</tr><tr><td>Dapper</td><td>1.503 ms</td><td>0.0285 ms</td><td>0.0665 ms</td><td>0.64</td><td>0.04</td><td>3.9063</td><td>39.14 KB</td><td>0.23</td>
+</tr></tbody></table>
+</body>
+</html>
