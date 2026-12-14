@@ -15,6 +15,11 @@ builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<Ge
 
 var app = builder.Build();
 
+using(var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<FakturisanjeContext>();
+    PocetniPodaci.Napuni(context);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
