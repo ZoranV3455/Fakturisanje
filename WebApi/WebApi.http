@@ -28,7 +28,7 @@ Content-Type: application/json
 }
 
 ###
-# Kolicina 0, validacija treba da vrati 400 Bad Request poslati neispravni podaci
+# Kolicina 0, vraca 400 Bad Request 
 POST {{WebApi_HostAddress}}/api/fakture
 Content-Type: application/json
 
@@ -46,7 +46,7 @@ Content-Type: application/json
 }
 
 ###
-# Kupac 999 ne postoji, ocekujem 400 iz NotFoundException
+# Kupac 999 ne postoji, vraca 400 NotFoundException
 POST {{WebApi_HostAddress}}/api/fakture
 Content-Type: application/json
 
@@ -62,3 +62,10 @@ Content-Type: application/json
     { "artikalId": 1, "kolicina": 2, "cenaPoJedinici": 1500, "poreskaStopaId": 1 }
   ]
 }
+###
+# Faktura koju sam napravio, vraca 200
+GET {{WebApi_HostAddress}}/api/fakture/1001
+
+###
+# Faktura koja ne postoji, vraca 404
+GET {{WebApi_HostAddress}}/api/fakture/99999
