@@ -1,16 +1,55 @@
-@WebApi_HostAddress = http://localhost:5115
+@WebApi_HostAddress = https://localhost:7271
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiJ9.7g8xbgayYhaz5JeuX0dAGMlikv4qaTlDLp_xvrpVXF4
+@markoToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWFya28iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJLb3Jpc25payJ9.8rngwB4uZMiKAokTlmDP7-mNulQgWs5wXkwDnIFm-v4
 
+###
+POST {{WebApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+POST {{WebApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "pogresna"
+}
+
+###
+POST {{WebApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "marko",
+  "email": "marko@test.rs",
+  "password": "marko123",
+  "ime": "Marko",
+  "prezime": "Markovic"
+}
+
+###
+POST {{WebApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "marko",
+  "password": "marko123"
+}
+
+###
 GET {{WebApi_HostAddress}}/api/sifarnici/valute
 
 ###
 GET {{WebApi_HostAddress}}/api/sifarnici
+
 ###
-GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
-###
-GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
-###
-# Ispravna faktura sa dve stavke 201 created
 POST {{WebApi_HostAddress}}/api/fakture
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {
@@ -28,8 +67,8 @@ Content-Type: application/json
 }
 
 ###
-# Kolicina 0, vraca 400 Bad Request 
 POST {{WebApi_HostAddress}}/api/fakture
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {
@@ -46,8 +85,8 @@ Content-Type: application/json
 }
 
 ###
-# Kupac 999 ne postoji, vraca 400 NotFoundException
 POST {{WebApi_HostAddress}}/api/fakture
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {
@@ -62,10 +101,22 @@ Content-Type: application/json
     { "artikalId": 1, "kolicina": 2, "cenaPoJedinici": 1500, "poreskaStopaId": 1 }
   ]
 }
+
 ###
-# Faktura koju sam napravio, vraca 200
+GET {{WebApi_HostAddress}}/api/fakture/1001
+Authorization: Bearer {{adminToken}}
+
+###
+GET {{WebApi_HostAddress}}/api/fakture/99999
+Authorization: Bearer {{adminToken}}
+
+###
 GET {{WebApi_HostAddress}}/api/fakture/1001
 
 ###
-# Faktura koja ne postoji, vraca 404
-GET {{WebApi_HostAddress}}/api/fakture/99999
+GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
+Authorization: Bearer {{adminToken}}
+
+###
+GET {{WebApi_HostAddress}}/api/izvestaji/fakture?od=2026-01-01&do=2026-01-31
+Authorization: Bearer {{markoToken}}

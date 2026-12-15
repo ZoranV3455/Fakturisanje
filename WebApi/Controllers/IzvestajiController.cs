@@ -1,11 +1,14 @@
 ﻿using Application.Izvestaji.Queries;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/izvestaji")]
+    [Authorize(Roles = "Admin")]
     public class IzvestajiController : ControllerBase
     {
         private readonly ISender sender;

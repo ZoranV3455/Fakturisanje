@@ -9,7 +9,9 @@ using Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using WebApi;
 using WebApi.ErrorHandling;
-
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Add services to the container.
@@ -27,6 +29,19 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateFakturaCommand>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddScoped<IJwtService, JwtTokenService>();
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(opt =>
+    {
+        opt.TokenValidationParameters = new()
+        {
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ValidateIssuerSigningKey = true,
+            ValidateLifetime = false,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(JwtTokenService.TajniKljuc))
+        };
+    });
+builder.Services.AddAuthorization();
 builder.Services.AddIdentityCore<Korisnik>(c =>
 {
     c.Password.RequireDigit = false;
@@ -52,7 +67,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();
 

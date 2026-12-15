@@ -1,12 +1,14 @@
 ﻿using Application.Fakture.Commands;
 using Application.Fakture.Queries;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/fakture")]
+    [Authorize(Roles = "Admin,Korisnik")]
     public class FaktureController : ControllerBase
     {
         private readonly ISender sender;
