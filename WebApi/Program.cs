@@ -1,9 +1,12 @@
 using Application.Fakture.Commands;
 using Application.Interfaces;
 using Application.Sifarnici.Queries;
+using Domain;
 using FluentValidation;
 using Infrastructure;
 using Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
+using WebApi;
 using WebApi.ErrorHandling;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,12 +25,20 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateFakturaCommand>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddIdentityCore<Korisnik>(c =>
+{
+    c.Password.RequireDigit = false;
+    c.Password.RequireNonAlphanumeric = false;
+    c.Password.RequireUppercase = false;
+}).AddRoles<IdentityRole>()
+  .AddEntityFrameworkStores<FakturisanjeContext>();
 var app = builder.Build();
 
 using(var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<FakturisanjeContext>();
     PocetniPodaci.Napuni(context);
+    await IdentitySeeder.NapuniAsync(scope.ServiceProvider);
 }
 app.UseExceptionHandler();
 
