@@ -25,7 +25,14 @@ namespace WebApi.ErrorHandling
                     statusCode: StatusCodes.Status400BadRequest).ExecuteAsync(httpContext);
                 return true;
             }
-
+            if (exception is AuthException authEx)
+            {
+                await Results.Problem(
+                    title: "Greska pri autentikaciji",
+                    detail: authEx.Message,
+                    statusCode: StatusCodes.Status400BadRequest).ExecuteAsync(httpContext);
+                return true;
+            }
             return false;
         }
 

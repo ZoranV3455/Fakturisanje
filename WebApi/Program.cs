@@ -5,6 +5,7 @@ using Domain;
 using FluentValidation;
 using Infrastructure;
 using Infrastructure.Repositories;
+using Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using WebApi;
 using WebApi.ErrorHandling;
@@ -25,6 +26,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateFakturaCommand>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddScoped<IJwtService, JwtTokenService>();
 builder.Services.AddIdentityCore<Korisnik>(c =>
 {
     c.Password.RequireDigit = false;
