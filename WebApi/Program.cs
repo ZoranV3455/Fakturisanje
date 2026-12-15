@@ -20,6 +20,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<FakturisanjeContext>();
 builder.Services.AddScoped<ISifarniciRepository, SifarniciRepository>();
+//builder.Services.AddScoped<IIzvestajRepository, IzvestajEfIncludeRepository>();
 builder.Services.AddScoped<IIzvestajRepository, IzvestajEfSelectRepository>();
 //builder.Services.AddScoped<IIzvestajRepository, IzvestajDapperRepository>();
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetValuteQuery>());

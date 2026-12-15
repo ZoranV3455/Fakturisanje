@@ -1,0 +1,18 @@
+SELECT f.BrojFakture, f.Datum,
+       k.Naziv AS Kupac, o.Naziv AS Opstina, d.Naziv AS Drzava,
+       v.Oznaka AS Valuta, np.Naziv AS NacinPlacanja, vd.Naziv AS VrstaDokumenta, m.Naziv AS Magacin,
+       a.Naziv AS Artikal, jm.Oznaka AS JedinicaMere,
+       s.Kolicina, s.CenaPoJedinici, ps.Procenat AS PoreskaStopa
+FROM StavkeFakture s
+JOIN Fakture f ON f.Id = s.FakturaId
+JOIN Kupci k ON k.Id = f.KupacId
+JOIN Opstine o ON o.Id = k.OpstinaId
+JOIN Drzave d ON d.Id = o.DrzavaId
+JOIN Valute v ON v.Id = f.ValutaId
+JOIN NaciniPlacanja np ON np.Id = f.NacinPlacanjaId
+JOIN VrsteDokumenta vd ON vd.Id = f.VrstaDokumentaId
+JOIN Magacini m ON m.Id = f.MagacinId
+JOIN Artikli a ON a.Id = s.ArtikalId
+JOIN JediniceMere jm ON jm.Id = a.JedinicaMereId
+JOIN PoreskeStope ps ON ps.Id = s.PoreskaStopaId
+WHERE f.Datum >= @Od AND f.Datum <= @Do
