@@ -4,6 +4,9 @@
     const alertBox = document.getElementById("reportAlert");
     const controls = document.getElementById("reportControls");
     const results = document.getElementById("reportResults");
+    const loading = document.getElementById("reportLoading");
+    const loadingSeconds = document.getElementById("loadingSeconds");
+    const loadingNote = document.getElementById("loadingNote");
 
     if (!user.isAdmin) {
         App.setAlert(alertBox, "Izveštaj može da vidi samo administrator.", "info");
@@ -76,7 +79,23 @@
         }
         const params = new URLSearchParams({ od: from, do: to });
         const startedAt = performance.now();
+        const fromField = form.elements.od;
+        const toField = form.elements.do;
+        let secondsTimer;
+        let noteTimer;
+        results.hidden = true;
+        loading.hidden = false;
+        loadingSeconds.textContent = "0 s";
+        loadingNote.hidden = true;
+        fromField.disabled = true;
+        toField.disabled = true;
         App.setLoading(button, true);
+        secondsTimer = window.setInterval(() => {
+            loadingSeconds.textContent = `${Math.floor((performance.now() - startedAt) / 1000)} s`;
+        }, 1000);
+        noteTimer = window.setTimeout(() => {
+            loadingNote.hidden = false;
+        }, 10000);
         try {
             const response = await App.api(`/api/izvestaji/fakture?${params}`);
             if (response.status === 403) {
@@ -109,6 +128,12 @@
             results.hidden = true;
             App.setAlert(alertBox, `Greška pri povezivanju: ${error.message}`, "error");
         } finally {
+            window.clearInterval(secondsTimer);
+            window.clearTimeout(noteTimer);
+            loading.hidden = true;
+            loadingNote.hidden = true;
+            fromField.disabled = false;
+            toField.disabled = false;
             App.setLoading(button, false);
         }
     });

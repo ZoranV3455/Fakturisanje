@@ -125,6 +125,12 @@ tbody tr:hover { background: #fbfcfe; }
 .total-row { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1rem; font-size: 1.05rem; font-weight: 750; }
 .stats { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 0 0 1rem; color: #475569; }
 .stats strong { color: #172033; }
+.loading-panel { display: flex; min-height: 120px; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.loading-spinner { width: 2rem; height: 2rem; flex: 0 0 auto; border: 4px solid #dbe4f3; border-top-color: var(--primary); border-radius: 50%; animation: report-spin .8s linear infinite; }
+.loading-copy { display: flex; align-items: baseline; gap: .65rem; color: var(--primary); }
+.loading-copy span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.loading-note { flex-basis: 100%; margin: 0; color: var(--muted); text-align: center; }
+@keyframes report-spin { to { transform: rotate(360deg); } }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
 .pagination button { min-height: 38px; }
 .empty-state { padding: 1.5rem; color: var(--muted); text-align: center; }

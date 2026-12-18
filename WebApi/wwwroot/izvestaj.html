@@ -13,6 +13,14 @@
     <main class="container">
         <h1 class="page-heading">Izveštaj o fakturama</h1>
         <div class="alert" id="reportAlert" role="status" aria-live="polite"></div>
+        <section class="card loading-panel" id="reportLoading" aria-live="polite" hidden>
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <div class="loading-copy">
+                <strong>Učitavam izveštaj...</strong>
+                <span id="loadingSeconds">0 s</span>
+            </div>
+            <p class="loading-note" id="loadingNote" hidden>Izveštaj ima mnogo stavki, sačekaj.</p>
+        </section>
         <section class="card" id="reportControls">
             <form id="reportForm">
                 <div class="form-grid">
