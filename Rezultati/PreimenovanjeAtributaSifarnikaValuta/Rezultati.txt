@@ -1,29 +1,29 @@
 EKSPERIMENT: PREIMENOVANJE KOLONE
 Promena: Valuta.Oznaka -> Sifra
 Grana: eksperiment-promena-naziva-kolone
-Migracija: PreimenovanjeOznakeValute (RenameColumn, podaci ostaju)
+Migracija: PreimenovanjeOznakeValute (RenameColumn, podaci ostaju) (EF_migracija.png)
 
 EF CORE
-- Posle rucne promene naziva build javlja 9 gresaka u 6 fajlova (EF_greske.png):
-  FakturisanjeContext - 2
+- Posle rucne promene naziva build javlja 9 gresaka u 6 fajlova (Preimenovanje_EF_greske.png):
+  FakturisanjeContext (seed RSD i EUR) - 2
   SifarniciRepository - 2
   SifarniciEfIncludeRepository - 2
   IzvestajEfSelectRepository - 1
   IzvestajEfIncludeRepository - 1
   FakturaRepository - 1
+- Sve greske se vide pre pokretanja aplikacije.
 - Sa VS Rename sva mesta se menjaju automatski i build je cist.
 
 DAPPER
 - Build prolazi bez gresaka, iako SQL i dalje trazi staru kolonu Oznaka.
 - Greska tek pri pokretanju: GET /api/sifarnici vraca 500,
-  SqlException: Invalid column name 'Oznaka' (Dapper_greska.png, Dapper_500.png).
+  SqlException: Invalid column name 'Oznaka' (Dapper_greska.png, Dapper-500.png).
 - Rucno izmenjena 3 mesta u 2 fajla:
   SifarniciDapperRepository - 2 upita (Sifra AS Oznaka)
   IzvestajDapperRepository - 1 upit (v.Sifra AS Valuta)
 - Rec Oznaka se u Dapper kodu pojavljuje 11 puta, a samo 3 se odnose na Valute.
   Npr. jm.Oznaka u izvestaju je kolona JediniceMere i ne sme da se menja.
-- Posle izmene sifarnici i izvestaj vracaju 200
-  (Dapper_posle_sifarnici.png, Dapper_posle_izvestaj.png).
+- Posle izmene sifarnici i izvestaj vracaju 200 (Dapper_posle_izvestaj.png).
 
 ZAKLJUCAK
 EF Core: greska se vidi odmah pri kompajliranju, a VS Rename menja sva mesta automatski.
@@ -31,3 +31,5 @@ Dapper: build prolazi, greska se vidi tek kad se endpoint pozove.
 Izmene su rucne i lako je promasiti mesto ili promeniti pogresno.
 Kad se sema baze cesto menja, EF je sigurniji.
 Dapper ima smisla tamo gde je brzina bitnija, npr. veliki izvestaji.
+
+Posle eksperimenta baza i kod su vraceni na Oznaka, a grana nije spajana u master.
