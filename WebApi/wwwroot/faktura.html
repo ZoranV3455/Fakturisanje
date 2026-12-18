@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nova faktura | Fakturisanje</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/app.js" defer></script>
+    <script src="/js/faktura.js" defer></script>
+</head>
+<body>
+    <header id="appHeader"></header>
+    <main class="container">
+        <h1 class="page-heading">Unos nove fakture</h1>
+        <div class="alert" id="invoiceAlert" role="status" aria-live="polite"></div>
+        <form id="invoiceForm" novalidate>
+            <section class="card">
+                <h2 class="card-title">Podaci o fakturi</h2>
+                <div class="form-grid three">
+                    <div class="field">
+                        <label for="brojFakture">Broj fakture</label>
+                        <input id="brojFakture" name="brojFakture" required>
+                        <div class="field-error" id="brojFaktureError"></div>
+                    </div>
+                    <div class="field">
+                        <label for="datum">Datum</label>
+                        <input id="datum" name="datum" type="date" required>
+                        <div class="field-error" id="datumError"></div>
+                    </div>
+                    <div class="field">
+                        <label for="kupacId">Kupac (Id)</label>
+                        <input id="kupacId" name="kupacId" type="number" min="1" step="1" required>
+                        <div class="field-error" id="kupacIdError"></div>
+                    </div>
+                    <div class="field">
+                        <label for="valutaId">Valuta</label>
+                        <select id="valutaId" name="valutaId" required><option value="">Učitavanje...</option></select>
+                        <div class="field-error" id="valutaIdError"></div>
+                    </div>
+                    <div class="field">
+                        <label for="nacinPlacanjaId">Način plaćanja</label>
+                        <select id="nacinPlacanjaId" name="nacinPlacanjaId" required><option value="">Učitavanje...</option></select>
+                        <div class="field-error" id="nacinPlacanjaIdError"></div>
+                    </div>
+                    <div class="field">
+                        <label for="vrstaDokumentaId">Vrsta dokumenta</label>
+                        <select id="vrstaDokumentaId" name="vrstaDokumentaId" required><option value="">Učitavanje...</option></select>
+                        <div class="field-error" id="vrstaDokumentaIdError"></div>
+                    </div>
+                    <div class="field">
+                        <label for="magacinId">Magacin</label>
+                        <select id="magacinId" name="magacinId" required><option value="">Učitavanje...</option></select>
+                        <div class="field-error" id="magacinIdError"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="card">
+                <h2 class="card-title">Stavke fakture</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Artikal (Id)</th><th>Količina</th><th>Cena po jedinici</th><th>Poreska stopa</th><th>Iznos</th><th></th></tr>
+                        </thead>
+                        <tbody id="itemsBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyItems">Još nema stavki. Dodajte prvu stavku.</div>
+                </div>
+                <div class="toolbar">
+                    <button class="secondary" id="addItem" type="button">Dodaj stavku</button>
+                </div>
+                <div class="total-row"><span>Ukupno:</span><span id="invoiceTotal">0,00</span></div>
+            </section>
+            <div class="form-actions">
+                <button id="submitInvoice" type="submit">Sačuvaj fakturu</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

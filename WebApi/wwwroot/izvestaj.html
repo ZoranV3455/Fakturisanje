@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Izveštaj | Fakturisanje</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/app.js" defer></script>
+    <script src="/js/izvestaj.js" defer></script>
+</head>
+<body>
+    <header id="appHeader"></header>
+    <main class="container">
+        <h1 class="page-heading">Izveštaj o fakturama</h1>
+        <div class="alert" id="reportAlert" role="status" aria-live="polite"></div>
+        <section class="card" id="reportControls">
+            <form id="reportForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="od">Od</label>
+                        <input id="od" name="od" type="date" value="2026-01-01" required>
+                    </div>
+                    <div class="field">
+                        <label for="do">Do</label>
+                        <input id="do" name="do" type="date" value="2026-12-31" required>
+                    </div>
+                </div>
+                <div class="form-actions"><button id="reportButton" type="submit">Prikaži</button></div>
+            </form>
+        </section>
+        <section id="reportResults" hidden>
+            <div class="stats">
+                <span>Broj stavki: <strong id="itemCount">0</strong></span>
+                <span>Ukupan iznos: <strong id="totalAmount">0,00</strong></span>
+                <span>Trajanje zahteva: <strong id="requestDuration">0 ms</strong></span>
+            </div>
+            <div class="card table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Broj fakture</th><th>Datum</th><th>Kupac</th><th>Opština</th><th>Država</th>
+                            <th>Valuta</th><th>Način plaćanja</th><th>Vrsta dokumenta</th><th>Magacin</th>
+                            <th>Artikal</th><th>Jedinica mere</th><th>Količina</th><th>Cena po jedinici</th><th>Poreska stopa</th><th>Iznos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportBody"></tbody>
+                </table>
+                <div class="empty-state" id="emptyReport" hidden>Nema rezultata za izabrani period.</div>
+                <div class="pagination">
+                    <button class="secondary" id="previousPage" type="button">Prethodna</button>
+                    <span id="pageLabel">Strana 1 od 1</span>
+                    <button class="secondary" id="nextPage" type="button">Sledeća</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

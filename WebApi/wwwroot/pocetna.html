@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Početna | Fakturisanje</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/app.js" defer></script>
+    <script src="/js/pocetna.js" defer></script>
+</head>
+<body>
+    <header id="appHeader"></header>
+    <main class="container">
+        <div class="welcome">
+            <h1 class="page-heading" id="welcomeHeading">Dobrodošao</h1>
+            <span class="role-badge" id="welcomeRole"></span>
+        </div>
+        <div class="dashboard-grid">
+            <article class="card dashboard-card">
+                <div><h2>Nova faktura</h2><p>Unesi novu fakturu i njene stavke.</p></div>
+                <a class="button" href="/faktura.html">Otvori unos</a>
+            </article>
+            <article class="card dashboard-card">
+                <div><h2>Pregled fakture</h2><p>Pronađi i pregledaj postojeću fakturu.</p></div>
+                <a class="button" href="/pregled.html">Otvori pregled</a>
+            </article>
+            <article class="card dashboard-card" id="reportCard">
+                <div><h2>Izveštaj o fakturama</h2><p>Pregled faktura u izabranom periodu.</p></div>
+                <a class="button" href="/izvestaj.html">Otvori izveštaj</a>
+            </article>
+        </div>
+        <div class="alert info" id="reportNote" hidden>Izveštaj je dostupan samo administratoru.</div>
+    </main>
+</body>
+</html>

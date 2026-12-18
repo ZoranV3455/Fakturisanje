@@ -11,13 +11,12 @@ namespace Infrastructure
         public IFakturaRepository Fakture { get; }
         public ISifarniciRepository Sifarnici { get; }
         public IIzvestajRepository Izvestaji { get; }
-        public UnitOfWork(FakturisanjeContext context)
+        public UnitOfWork(FakturisanjeContext context, IFakturaRepository fakture, ISifarniciRepository sifarnici, IIzvestajRepository izvestaji)
         {
             this.context = context;
-            Fakture = Fakture;
-            Sifarnici = Sifarnici;
-            Izvestaji = Izvestaji;
-
+            Fakture = fakture;
+            Sifarnici = sifarnici;
+            Izvestaji = izvestaji;
         }
         public async Task SaveAsync(CancellationToken cancellationToken)
         {

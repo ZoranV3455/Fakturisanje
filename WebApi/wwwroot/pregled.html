@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pregled fakture | Fakturisanje</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/app.js" defer></script>
+    <script src="/js/pregled.js" defer></script>
+</head>
+<body>
+    <header id="appHeader"></header>
+    <main class="container">
+        <h1 class="page-heading">Pregled fakture</h1>
+        <section class="card">
+            <form id="lookupForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="invoiceId">Id fakture</label>
+                        <input id="invoiceId" name="invoiceId" type="number" min="1" step="1" required>
+                        <div class="field-error" id="invoiceIdError"></div>
+                    </div>
+                </div>
+                <div class="form-actions"><button id="lookupButton" type="submit">Prikaži</button></div>
+            </form>
+        </section>
+        <div class="alert" id="lookupAlert" role="status" aria-live="polite"></div>
+        <section class="card" id="invoiceDetails" hidden>
+            <h2 class="card-title">Podaci o fakturi</h2>
+            <div class="detail-grid" id="detailGrid"></div>
+        </section>
+        <section class="card" id="itemsCard" hidden>
+            <h2 class="card-title">Stavke fakture</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Artikal</th><th>Jedinica mere</th><th>Količina</th><th>Cena po jedinici</th><th>Poreska stopa</th><th>Iznos</th></tr></thead>
+                    <tbody id="invoiceItems"></tbody>
+                </table>
+            </div>
+            <div class="total-row"><span>Ukupno:</span><span id="invoiceTotal"></span></div>
+        </section>
+    </main>
+</body>
+</html>

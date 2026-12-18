@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prijava | Fakturisanje</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/app.js" defer></script>
+    <script src="/js/prijava.js" defer></script>
+</head>
+<body>
+    <main class="container narrow">
+        <section class="card">
+            <h1 class="page-heading text-center">Prijava</h1>
+            <div class="alert" id="loginAlert" role="status" aria-live="polite"></div>
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="username">Korisničko ime</label>
+                    <input id="username" name="username" autocomplete="username" required>
+                    <div class="field-error" id="usernameError"></div>
+                </div>
+                <div class="field field-spaced-large">
+                    <label for="password">Lozinka</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    <div class="field-error" id="passwordError"></div>
+                </div>
+                <div class="form-actions">
+                    <button class="button" id="loginButton" type="submit">Prijavi se</button>
+                </div>
+            </form>
+            <p class="auth-foot">Nemaš nalog? <a href="/registracija.html">Registruj se</a></p>
+        </section>
+    </main>
+</body>
+</html>
