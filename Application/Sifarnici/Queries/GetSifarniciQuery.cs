@@ -8,19 +8,20 @@ using MediatR;
 namespace Application.Sifarnici.Queries
 {
     public record GetSifarniciQuery : IRequest<SifarniciZaFakturuDto>;
-    public class GetSifarniciHandler: IRequestHandler<GetSifarniciQuery, SifarniciZaFakturuDto>
-    {
-        private readonly ISifarniciRepository repository;
 
-        public GetSifarniciHandler(ISifarniciRepository repository)
+    public class GetSifarniciHandler : IRequestHandler<GetSifarniciQuery, SifarniciZaFakturuDto>
+    {
+        private readonly IUnitOfWork unitOfWork;
+
+        public GetSifarniciHandler(IUnitOfWork unitOfWork)
         {
-            this.repository = repository;
+            this.unitOfWork = unitOfWork;
         }
+
         public async Task<SifarniciZaFakturuDto> Handle(GetSifarniciQuery request, CancellationToken cancellationToken)
         {
-            return await repository.GetSviSifarniciAsync(cancellationToken);
+            return await unitOfWork.Sifarnici.GetSviSifarniciAsync(cancellationToken);
         }
     }
-    
- }
+}
 

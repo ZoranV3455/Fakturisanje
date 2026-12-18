@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Application.Exceptions;
+﻿using Application.Exceptions;
 using Application.Interfaces;
 using Domain;
 using FluentValidation;
@@ -11,13 +8,11 @@ namespace Application.Fakture.Commands
 {
     public class CreateFakturaHandler : IRequestHandler<CreateFakturaCommand, int>
     {
-        private readonly IFakturaRepository fakturaRepository;
         private readonly IUnitOfWork unitOfWork;
         private readonly IValidator<CreateFakturaCommand> validator;
 
-        public CreateFakturaHandler(IFakturaRepository fakturaRepository, IUnitOfWork unitOfWork, IValidator<CreateFakturaCommand> validator)
+        public CreateFakturaHandler(IUnitOfWork unitOfWork, IValidator<CreateFakturaCommand> validator)
         {
-            this.fakturaRepository = fakturaRepository;
             this.unitOfWork = unitOfWork;
             this.validator = validator;
         }
@@ -26,12 +21,12 @@ namespace Application.Fakture.Commands
         {
             await validator.ValidateAndThrowAsync(request, cancellationToken);
 
-            var kupacPostoji = await fakturaRepository.KupacPostojiAsync(request.KupacId, cancellationToken);
+            var kupacPostoji = await unitOfWork.Fakture.KupacPostojiAsync(request.KupacId, cancellationToken);
             if (!kupacPostoji)
                 throw new NotFoundException($"Kupac sa id {request.KupacId} ne postoji");
 
             var artikalIds = request.Stavke.Select(s => s.ArtikalId).ToList();
-            var artikliPostoje = await fakturaRepository.ArtikliPostojeAsync(artikalIds, cancellationToken);
+            var artikliPostoje = await unitOfWork.Fakture.ArtikliPostojeAsync(artikalIds, cancellationToken);
             if (!artikliPostoje)
                 throw new NotFoundException("Neki od artikala ne postoji");
 
@@ -57,11 +52,10 @@ namespace Application.Fakture.Commands
                 });
             }
 
-            fakturaRepository.Add(faktura);
+            unitOfWork.Fakture.Add(faktura);
             await unitOfWork.SaveAsync(cancellationToken);
 
             return faktura.Id;
         }
-
     }
-    }
+}

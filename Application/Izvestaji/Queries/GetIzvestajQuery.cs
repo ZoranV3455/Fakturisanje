@@ -8,17 +8,16 @@ namespace Application.Izvestaji.Queries
 
     public class GetIzvestajHandler : IRequestHandler<GetIzvestajQuery, List<IzvestajStavkaDto>>
     {
-        private readonly IIzvestajRepository repository;
+        private readonly IUnitOfWork unitOfWork;
 
-        public GetIzvestajHandler(IIzvestajRepository repository)
+        public GetIzvestajHandler(IUnitOfWork unitOfWork)
         {
-            this.repository = repository;
+            this.unitOfWork = unitOfWork;
         }
 
         public async Task<List<IzvestajStavkaDto>> Handle(GetIzvestajQuery request, CancellationToken cancellationToken)
         {
-            var rezultat = await repository.GetIzvestajAsync(request.Od, request.Do, cancellationToken);
-            return rezultat;
+            return await unitOfWork.Izvestaji.GetIzvestajAsync(request.Od, request.Do, cancellationToken);
         }
     }
 }

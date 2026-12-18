@@ -8,19 +8,19 @@ using MediatR;
 namespace Application.Fakture.Queries
 {
     public record GetFakturaByIdQuery(int Id) : IRequest<FakturaDto?>;
+
     public class GetFakturaByIdHandler : IRequestHandler<GetFakturaByIdQuery, FakturaDto?>
     {
-        private readonly IFakturaRepository repository;
+        private readonly IUnitOfWork unitOfWork;
 
-        public GetFakturaByIdHandler(IFakturaRepository repository)
+        public GetFakturaByIdHandler(IUnitOfWork unitOfWork)
         {
-            this.repository = repository;
+            this.unitOfWork = unitOfWork;
         }
 
         public async Task<FakturaDto?> Handle(GetFakturaByIdQuery request, CancellationToken cancellationToken)
         {
-            var faktura = await repository.GetByIdAsync(request.Id, cancellationToken);
-            return faktura;
+            return await unitOfWork.Fakture.GetByIdAsync(request.Id, cancellationToken);
         }
     }
 }

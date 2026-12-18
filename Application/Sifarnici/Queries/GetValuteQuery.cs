@@ -8,16 +8,16 @@ namespace Application.Sifarnici.Queries
 
     public class GetValuteHandler : IRequestHandler<GetValuteQuery, List<SifarnikDto>>
     {
-        private readonly ISifarniciRepository repository;
+        private readonly IUnitOfWork unitOfWork;
 
-        public GetValuteHandler(ISifarniciRepository repository)
+        public GetValuteHandler(IUnitOfWork unitOfWork)
         {
-            this.repository = repository;
-
+            this.unitOfWork = unitOfWork;
         }
+
         public async Task<List<SifarnikDto>> Handle(GetValuteQuery request, CancellationToken cancellationToken)
         {
-            return await repository.GetValuteAsync(cancellationToken);
+            return await unitOfWork.Sifarnici.GetValuteAsync(cancellationToken);
         }
     }
 }
